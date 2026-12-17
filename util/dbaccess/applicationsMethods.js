@@ -7,6 +7,7 @@ import {
   trialAcceptText,
   trialDenyText,
 } from "../datalist";
+import { getCleanedDiscordUser } from "../helper";
 import dbConnect from "../mongodb";
 import { sendDMToUser } from "./discordMethods";
 import { getUserById, getUsersById, tryRegisterMentor } from "./userMethods";
@@ -31,7 +32,7 @@ export async function createApp(user, details) {
   const app = new MentorApp({
     ...details,
     discordId: user.sub,
-    discordName: `${user.name}#${user.discriminator}`,
+    discordName: getCleanedDiscordUser(user),
   });
 
   return await app.save();
